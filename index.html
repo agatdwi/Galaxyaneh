@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pasport Galaxy Aneh - By GTZ</title>
+  <style>
+    :root {
+      --primary: #7b2ff7;
+      --primary-light: #9b4bff;
+      --secondary: #ff00c8;
+      --dark: #0a0014;
+      --light: #ffffff;
+      --card-bg: rgba(255,255,255,0.08);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #1a0133, #000);
+      color: var(--light);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      animation: fadeIn 2s ease-in-out;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin: 0;
+      letter-spacing: 3px;
+      text-shadow: 0 0 15px var(--primary);
+      background: linear-gradient(to right, #9b4bff, #ff00c8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.desc {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      margin-top: 15px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite ease-in-out;
+      opacity: 0.6;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px);} 
+      to { opacity: 1; transform: translateY(0);} 
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.2; }
+      50% { opacity: 1; }
+      100% { opacity: 0.2; }
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .section {
+      margin: 60px 0;
+    }
+    
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+      color: var(--primary-light);
+      position: relative;
+    }
+    
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      margin: 10px auto;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 30px;
+      border-radius: 15px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 20px rgba(123, 47, 247, 0.2);
+      animation: fadeIn 2.3s ease-in-out;
+      margin-bottom: 30px;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+    
+    .feature-card {
+      background: var(--card-bg);
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(123, 47, 247, 0.3);
+    }
+    
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      animation: float 5s infinite ease-in-out;
+    }
+    
+    .feature-card h3 {
+      color: var(--primary-light);
+      margin-bottom: 15px;
+    }
+    
+    .btn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: var(--primary);
+      border: none;
+      color: var(--light);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: 0.3s;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: var(--primary-light);
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(123, 47, 247, 0.5);
+    }
+    
+    .btn-large {
+      padding: 15px 40px;
+      font-size: 1.2rem;
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid var(--primary);
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(123, 47, 247, 0.2);
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: white;
+      box-sizing: border-box;
+    }
+    
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 10px rgba(123, 47, 247, 0.3);
+    }
+    
+    .info-section {
+      margin-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 20px;
+    }
+    
+    .info-section h3 {
+      margin-top: 0;
+      color: var(--primary-light);
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    .success-message {
+      text-align: center;
+      padding: 30px;
+      background: rgba(123, 47, 247, 0.2);
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+    
+    .galaxy-icon {
+      font-size: 4rem;
+      margin-bottom: 15px;
+    }
+    
+    .process-steps {
+      display: flex;
+      justify-content: space-between;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+    
+    .step {
+      text-align: center;
+      flex: 1;
+      min-width: 200px;
+      margin: 10px;
+      padding: 20px;
+    }
+    
+    .step-number {
+      width: 50px;
+      height: 50px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    
+    .cta-section {
+      text-align: center;
+      padding: 60px 20px;
+      background: rgba(123, 47, 247, 0.1);
+      border-radius: 20px;
+      margin: 60px 0;
+    }
+    
+    .cta-title {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: var(--primary-light);
+    }
+    
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin: 50px 0;
+      flex-wrap: wrap;
+    }
+    
+    .stat-item {
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .stat-number {
+      font-size: 3rem;
+      font-weight: bold;
+      color: var(--primary-light);
+      display: block;
+    }
+    
+    .stat-label {
+      font-size: 1.1rem;
+    }
+    
+    .faq-item {
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 20px;
+    }
+    
+    .faq-question {
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--primary-light);
+      cursor: pointer;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 60px;
+      background: rgba(0,0,0,0.5);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: var(--primary-light);
+    }
+    
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+      
+      .process-steps {
+        flex-direction: column;
+      }
+      
+      .step {
+        margin-bottom: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+
+  <header>
+    <div class="container">
+      <h1>PASPORT GALAXY ANEH</h1>
+      <p class="desc">Sistem pembuatan paspor antar galaksi — diproses langsung oleh Dokter GTZ. Jelajahi alam semesta dengan identitas resmi!</p>
+      <a href="#apply" class="btn btn-large">Daftar Sekarang</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Stats Section -->
+    <section class="section">
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-number">50K+</span>
+          <span class="stat-label">Paspor Diterbitkan</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">150+</span>
+          <span class="stat-label">Galaksi Terjangkau</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">99.8%</span>
+          <span class="stat-label">Tingkat Kepuasan</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">24/7</span>
+          <span class="stat-label">Layanan Dukungan</span>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="section">
+      <h2 class="section-title">Mengapa Memilih Paspor Galaxy Aneh?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🌌</div>
+          <h3>Akses ke Seluruh Galaksi</h3>
+          <p>Dengan paspor ini, Anda dapat mengunjungi lebih dari 150 galaksi yang telah menjalin hubungan diplomatik.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Proses Cepat</h3>
+          <p>Penerbitan paspor hanya membutuhkan waktu 24 jam galaksi setelah proses screening selesai.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Perlindungan Maksimal</h3>
+          <p>Anda dilindungi oleh hukum antar galaksi selama menggunakan paspor ini dalam perjalanan.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔬</div>
+          <h3>Teknologi Canggih</h3>
+          <p>Paspor dilengkapi dengan chip kuantum yang dapat beradaptasi dengan lingkungan dimensi berbeda.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h3>Dukungan 24/7</h3>
+          <p>Tim dukungan kami siap membantu Anda kapan saja di seluruh penjuru alam semesta.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💫</div>
+          <h3>Masa Berlaku Panjang</h3>
+          <p>Paspor berlaku selama 10 tahun galaksi (sekitar 100 tahun waktu Bumi).</p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Process Section -->
+    <section class="section">
+      <h2 class="section-title">Proses Pembuatan Paspor</h2>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Pendaftaran</h3>
+          <p>Isi formulir pendaftaran dengan data diri yang lengkap dan valid.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Screening</h3>
+          <p>Menjalani pemeriksaan fisik, mental, dan energi kuantum oleh Dokter GTZ.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Verifikasi</h3>
+          <p>Data Anda diverifikasi oleh Dewan Antariksa Galactic Federation.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <h3>Penerbitan</h3>
+          <p>Paspor diterbitkan dan dikirimkan ke koordinat Anda dalam 24 jam.</p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Information Section -->
+    <section class="section">
+      <h2 class="section-title">Informasi Penting</h2>
+      <div class="card">
+        <h3>Persyaratan Umum</h3>
+        <ul style="margin-left: 20px; margin-top: 15px; margin-bottom: 20px;">
+          <li>Warga galaksi berusia minimal 100 tahun galaksi</li>
+          <li>Memiliki kemampuan beradaptasi dengan lingkungan ekstrem</li>
+          <li>Lulus screening energi kuantum</li>
+          <li>Tidak memiliki catatan kriminal antar galaksi</li>
+          <li>Mampu berkomunikasi dalam bahasa universal minimal level 3</li>
+        </ul>
+        
+        <h3>Dokumen yang Diperlukan</h3>
+        <ul style="margin-left: 20px; margin-top: 15px; margin-bottom: 20px;">
+          <li>Kartu identitas galaksi asli</li>
+          <li>Sertifikat kesehatan dari rumah sakit galaksi terakreditasi</li>
+          <li>Surat rekomendasi dari pemerintah planet asal</li>
+          <li>Foto terbaru dengan latar nebula (ukuran 4x6 tahun cahaya)</li>
+        </ul>
+        
+        <h3>Wilayah yang Dapat Dikunjungi</h3>
+        <p>Dengan Paspor Galaxy Aneh, Anda dapat mengunjungi:</p>
+        <ul style="margin-left: 20px; margin-top: 15px;">
+          <li>Seluruh sistem tata surya di Bima Sakti</li>
+          <li>Galaksi Andromeda dan satelit-satelitnya</li>
+          <li>Nebula Orion dan wilayah sekitarnya</li>
+          <li>Black Hole Sagittarius A* (dengan izin khusus)</li>
+          <li>Dunia paralel yang telah terverifikasi keamanannya</li>
+        </ul>
+      </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section class="section">
+      <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
+      <div class="card">
+        <div class="faq-item">
+          <div class="faq-question">Berapa lama masa berlaku Paspor Galaxy Aneh?</div>
+          <p>Paspor Galaxy Aneh berlaku selama 10 tahun galaksi, yang setara dengan sekitar 100 tahun waktu Bumi.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Apakah ada batasan jumlah perjalanan?</div>
+          <p>Tidak ada batasan jumlah perjalanan selama masa berlaku paspor. Anda dapat melakukan perjalanan sebanyak yang Anda inginkan.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Bagaimana jika paspor hilang di luar angkasa?</div>
+          <p>Anda dapat menghubungi kantor perwakilan terdekat Galactic Federation untuk mendapatkan paspor pengganti. Biaya penggantian dikenakan sebesar 50 kredit galaksi.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Apakah paspor ini dapat digunakan untuk bermigrasi?</div>
+          <p>Ya, Paspor Galaxy Aneh dapat digunakan untuk bermigrasi ke planet lain yang telah menjalin perjanjian migrasi dengan Galactic Federation.</p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Application Form Section -->
+    <section class="section" id="apply">
+      <h2 class="section-title">Formulir Pendaftaran Paspor</h2>
+      <div class="card">
+        <p>Isi data diri Anda dengan lengkap untuk mendapatkan Paspor Galaxy Aneh yang sah di seluruh alam semesta.</p>
+        
+        <form id="passportForm">
+          <div class="form-group">
+            <label for="nama">Nama Lengkap Antariksa</label>
+            <input type="text" id="nama" name="nama" required placeholder="Masukkan nama lengkap Anda">
+          </div>
+          
+          <div class="form-group">
+            <label for="planet">Planet Asal</label>
+            <input type="text" id="planet" name="planet" required placeholder="Planet tempat tinggal Anda">
+          </div>
+          
+          <div class="form-group">
+            <label for="spesies">Spesies</label>
+            <select id="spesies" name="spesies" required>
+              <option value="">Pilih spesies Anda</option>
+              <option value="human">Humanoid Bumi</option>
+              <option value="marsian">Marsian</option>
+              <option value="andromedan">Andromedan</option>
+              <option value="pleiadian">Pleiadian</option>
+              <option value="reptilian">Reptilian (Harus izin khusus)</option>
+              <option value="lainnya">Spesies Lainnya</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="tujuan">Tujuan Perjalanan</label>
+            <select id="tujuan" name="tujuan" required>
+              <option value="">Pilih tujuan perjalanan</option>
+              <option value="nebula">Nebula Orion</option>
+              <option value="blackhole">Black Hole Sagittarius A*</option>
+              <option value="andromeda">Galaksi Andromeda</option>
+              <option value="parallel">Dunia Paralel</option>
+              <option value="wormhole">Perjalanan Wormhole</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="telepati">Kemampuan Telepati (1-10)</label>
+            <input type="range" id="telepati" name="telepati" min="1" max="10" value="5">
+            <span id="telepatiValue">5</span>
+          </div>
+          
+          <button type="submit" class="btn">Ajukan Paspor Sekarang</button>
+        </form>
+        
+        <div id="successMessage" class="success-message hidden">
+          <div class="galaxy-icon">🌌</div>
+          <h3>Pendaftaran Berhasil!</h3>
+          <p>Data Anda telah diterima oleh sistem Paspor Galaxy Aneh.</p>
+          <p>Dokter GTZ akan menghubungi Anda dalam 24 jam galaksi untuk proses screening.</p>
+          <p><strong>ID Pendaftaran: <span id="registrationId"></span></strong></p>
+          <button class="btn" onclick="resetForm()">Ajukan Paspor Lain</button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <h2 class="cta-title">Siap Menjelajahi Alam Semesta?</h2>
+      <p>Dapatkan Paspor Galaxy Aneh Anda sekarang dan mulailah petualangan antargalaksi!</p>
+      <a href="#apply" class="btn btn-large">Daftar Sekarang</a>
+    </section>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="logo">PASPORT GALAXY ANEH</div>
+      <p>Layanan resmi pembuatan paspor antargalaksi oleh Dokter GTZ</p>
+      <p>© 2023 Galactic Travel Zone. Semua hak dilindungi undang-undang antariksa.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Membuat bintang
+    const starContainer = document.getElementById("stars");
+    for (let i = 0; i < 150; i++) {
+      const star = document.createElement("div");
+      star.classList.add("star");
+      star.style.top = Math.random() * 100 + "vh";
+      star.style.left = Math.random() * 100 + "vw";
+      star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      starContainer.appendChild(star);
+    }
+    
+    // Mengatur nilai slider telepati
+    const telepatiSlider = document.getElementById('telepati');
+    const telepatiValue = document.getElementById('telepatiValue');
+    
+    telepatiSlider.addEventListener('input', function() {
+      telepatiValue.textContent = this.value;
+    });
+    
+    // Menangani pengiriman formulir
+    const passportForm = document.getElementById('passportForm');
+    const successMessage = document.getElementById('successMessage');
+    const registrationId = document.getElementById('registrationId');
+    
+    passportForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Generate ID pendaftaran acak
+      const randomId = 'PG-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+      registrationId.textContent = randomId;
+      
+      // Sembunyikan formulir, tampilkan pesan sukses
+      passportForm.classList.add('hidden');
+      successMessage.classList.remove('hidden');
+      
+      // Scroll ke pesan sukses
+      successMessage.scrollIntoView({ behavior: 'smooth' });
+    });
+    
+    // Fungsi untuk mereset formulir
+    function resetForm() {
+      passportForm.reset();
+      telepatiValue.textContent = '5';
+      passportForm.classList.remove('hidden');
+      successMessage.classList.add('hidden');
+    }
+    
+    // FAQ toggle
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    faqQuestions.forEach(question => {
+      question.addEventListener('click', () => {
+        const answer = question.nextElementSibling;
+        answer.style.display = answer.style.display === 'none' ? 'block' : 'none';
+      });
+    });
+  </script>
+
+</body>
+</html>
